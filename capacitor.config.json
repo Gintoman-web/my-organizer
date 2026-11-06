@@ -1,0 +1,11 @@
+{
+  "appId": "ru.smartorganizer.app",
+  "appName": "Мои задачи",
+  "webDir": "dist",
+  "plugins": {
+    "LocalNotifications": {
+      "smallIcon": "ic_stat_notification",
+      "iconColor": "#B45309"
+    }
+  }
+}

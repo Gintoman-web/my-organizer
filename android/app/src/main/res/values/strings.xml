@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Мои задачи</string>
+    <string name="title_activity_main">Мои задачи</string>
+    <string name="package_name">ru.smartorganizer.app</string>
+    <string name="custom_url_scheme">ru.smartorganizer.app</string>
+</resources>

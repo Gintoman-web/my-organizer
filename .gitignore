@@ -22,3 +22,31 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Env & Secrets
+.env
+.env.*
+!.env.example
+
+# Android Signing Keys
+*.keystore
+*.jks
+*.p12
+*.pem
+keystore.properties
+key.properties
+release-signing.properties
+
+# Android Build & Release Artifacts
+android/app/build/
+android/app/release/
+android/build/
+android/.gradle/
+*.apk
+*.aab
+*.ap_
+*.dex
+
+# Local Backup Dumps
+organizer_backup_*.json
+*backup*.json

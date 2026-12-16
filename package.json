@@ -7,8 +7,7 @@
     "dev": "vite",
     "build": "vite build",
     "lint": "eslint .",
-    "preview": "vite preview",
-    "deploy": "npm run build && ssh root@176.12.77.168 'mkdir -p /root/pb_public/organizer && rm -rf /root/pb_public/organizer/*' && scp -r dist/* root@176.12.77.168:/root/pb_public/organizer/"
+    "preview": "vite preview"
   },
   "dependencies": {
     "@capacitor/android": "^8.5.0",

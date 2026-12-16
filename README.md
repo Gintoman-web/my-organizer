@@ -1,16 +1,54 @@
-# React + Vite
+# Мои задачи (Smart Organizer)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Офлайн Android-органайзер формата local-first для ведения календаря с быстрой «кистью» категорий, локальными push-напоминаниями, заметками и drag-and-drop чек-листами.  
+Все пользовательские данные хранятся локально на устройстве без регистрации и внешних серверов, с возможностью экспорта и импорта резервной копии в JSON.
 
-Currently, two official plugins are available:
+## Production / Релиз
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Приложение опубликовано и доступно в магазине приложений **RuStore**:  
+🔗 [Скачать в RuStore](https://www.rustore.ru/catalog/app/ru.smartorganizer.app)
 
-## React Compiler
+## Стек технологий
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+* **Frontend:** React 19 (JavaScript / JSX), React Router v7 (`HashRouter`)
+* **Сборка и стили:** Vite 8, Tailwind CSS v4
+* **UI и интерактив:** Lucide React, `@dnd-kit/core` + `@dnd-kit/sortable` (перетаскивание пунктов на touch-экранах)
+* **Мобильная платформа:** Capacitor 8 (`@capacitor/android`)
+* **Нативные модули:** `@capacitor/local-notifications`, `@capacitor/filesystem`, `@capacitor/share`
+* **Хранилище:** LocalStorage (локальный CRUD-слой с каскадным удалением и JSON-бэкапами)
 
-## Expanding the ESLint configuration
+## Требования для сборки
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+* Node.js 20+ и npm
+* JDK 17 / 21 и Android SDK (для сборки APK/AAB через Android Studio или Gradle)
+
+## Установка и сборка
+
+### 1. Локальный запуск (Web)
+
+```bash
+npm install
+npm run dev
+```
+
+### 2. Сборка веб-бандла и синхронизация с Android
+
+```bash
+npm run build
+npx cap sync android
+```
+
+### 3. Сборка Android APK / AAB
+
+Откройте нативный проект в Android Studio для генерации подписанного релизного пакета (`Build -> Generate Signed Bundle / APK`):
+
+```bash
+npx cap open android
+```
+
+Либо соберите debug-версию через Gradle из директории `android/`:
+
+```bash
+cd android
+./gradlew assembleDebug
+```
